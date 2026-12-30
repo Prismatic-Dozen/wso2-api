@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  name="BalanceInquireService"
+  targetNamespace="http://api.banking.local/soap/v1/balance-inquire"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://api.banking.local/soap/v1/balance-inquire"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://api.banking.local/soap/v1/balance-inquire" elementFormDefault="qualified">
+      <xsd:element name="balanceInquireRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="accountNo" type="xsd:string"/>
+            <xsd:element name="ifscCode" type="xsd:string"/>
+            <xsd:element name="bankName" type="xsd:string"/>
+            <xsd:element name="accountHolderName" type="xsd:string"/>
+            <xsd:element name="branchName" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="balanceInquireResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="accountNumber" type="xsd:string"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="availableBalance" type="xsd:decimal"/>
+            <xsd:element name="status" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="BalanceInquireInput">
+    <part name="parameters" element="tns:balanceInquireRequest"/>
+  </message>
+
+  <message name="BalanceInquireOutput">
+    <part name="parameters" element="tns:balanceInquireResponse"/>
+  </message>
+
+  <portType name="BalanceInquirePortType">
+    <operation name="balanceInquire">
+      <input message="tns:BalanceInquireInput"/>
+      <output message="tns:BalanceInquireOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="BalanceInquireBinding" type="tns:BalanceInquirePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="balanceInquire">
+      <soap:operation soapAction="http://api.banking.local/soap/v1/balance-inquire/balanceInquire"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="BalanceInquireService">
+    <documentation>SOAP API for Account Balance Inquiry (balanceInquire)</documentation>
+    <port name="BalanceInquirePort" binding="tns:BalanceInquireBinding">
+      <soap:address location="http://localhost:3000/soap/v1/balance-inquire"/>
+    </port>
+  </service>
+</definitions>

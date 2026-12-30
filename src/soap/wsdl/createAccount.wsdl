@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  name="CreateAccountService"
+  targetNamespace="http://api.banking.local/soap/v1/create-account"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:tns="http://api.banking.local/soap/v1/create-account"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://api.banking.local/soap/v1/create-account" elementFormDefault="qualified">
+      <xsd:element name="createAccountRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="firstName" type="xsd:string"/>
+            <xsd:element name="lastName" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+            <xsd:element name="phoneNumber" type="xsd:string"/>
+            <xsd:element name="dob" type="xsd:string"/>
+            <xsd:element name="gender" type="xsd:string"/>
+            <xsd:element name="address" type="xsd:string"/>
+            <xsd:element name="pan" type="xsd:string"/>
+            <xsd:element name="aadharNo" type="xsd:string"/>
+            <xsd:element name="branchName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ifscCode" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="currency" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="initialDeposit" type="xsd:decimal" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="createAccountResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="accountNo" type="xsd:string"/>
+            <xsd:element name="ifscCode" type="xsd:string"/>
+            <xsd:element name="bankName" type="xsd:string"/>
+            <xsd:element name="branchName" type="xsd:string"/>
+            <xsd:element name="accountHolderName" type="xsd:string"/>
+            <xsd:element name="firstName" type="xsd:string"/>
+            <xsd:element name="lastName" type="xsd:string"/>
+            <xsd:element name="email" type="xsd:string"/>
+            <xsd:element name="phoneNumber" type="xsd:string"/>
+            <xsd:element name="dob" type="xsd:string"/>
+            <xsd:element name="gender" type="xsd:string"/>
+            <xsd:element name="address" type="xsd:string"/>
+            <xsd:element name="pan" type="xsd:string"/>
+            <xsd:element name="aadharNo" type="xsd:string"/>
+            <xsd:element name="currency" type="xsd:string"/>
+            <xsd:element name="availableBalance" type="xsd:decimal"/>
+            <xsd:element name="status" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="CreateAccountInput">
+    <part name="parameters" element="tns:createAccountRequest"/>
+  </message>
+
+  <message name="CreateAccountOutput">
+    <part name="parameters" element="tns:createAccountResponse"/>
+  </message>
+
+  <portType name="CreateAccountPortType">
+    <operation name="createAccount">
+      <input message="tns:CreateAccountInput"/>
+      <output message="tns:CreateAccountOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="CreateAccountBinding" type="tns:CreateAccountPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="createAccount">
+      <soap:operation soapAction="http://api.banking.local/soap/v1/create-account/createAccount"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="CreateAccountService">
+    <documentation>SOAP API for HDFC Bank Account Creation (createAccount)</documentation>
+    <port name="CreateAccountPort" binding="tns:CreateAccountBinding">
+      <soap:address location="http://localhost:3000/soap/v1/create-account"/>
+    </port>
+  </service>
+</definitions>
