@@ -7,7 +7,7 @@ let server;
 
 const startServer = async () => {
   await initDatabase();
-  console.log(`Connected to PostgreSQL database '${env.db.database}' on ${env.db.host}:${env.db.port}`);
+  console.log('Connected to PostgreSQL database via Prisma');
 
   const app = createApp();
   server = http.createServer(app);
